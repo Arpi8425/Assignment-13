@@ -1,0 +1,43 @@
+#  Book Management System
+
+
+---
+
+How to Run
+
+1. Clone this repository:
+   ```bash
+   git clone <your-repo-url>
+   cd BookManagementSystem
+
+2. ./mvnw spring-boot:run
+
+
+Endpoints:
+1. Add a New Book
+   curl -X POST http://localhost:8080/books \
+   -H "Content-Type: application/json" \
+   -d '{"id":1,"title":"Book One","author":"Author A","price":300}'
+
+2 Get All Books
+curl -X GET http://localhost:8080/books
+
+3 Get Book by ID
+curl -X GET http://localhost:8080/books/1
+
+4 Update Book by ID
+curl -X PUT http://localhost:8080/books/1 \
+-H "Content-Type: application/json" \
+-d '{"title":"Updated Book","author":"Author B","price":400}'
+
+5 Delete Book by ID
+curl -X DELETE http://localhost:8080/books/1
+
+6 Get Books by Author
+curl -X GET "http://localhost:8080/books/search?author=Author%20A"
+
+7 Get Books Cheaper Than Price
+curl -X GET "http://localhost:8080/books/filter?price=500"
+
+Get Most Expensive Book
+curl -X GET http://localhost:8080/books/most-expensive
